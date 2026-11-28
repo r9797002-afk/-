@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>С Днём матери!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#fbe3e6; --bg2:#f6c6cf; --ink:#4a1830; --soft:#8a4a62;
+  --paper:#fffaf5; --rose:#c8325f; --gold:#c99a3b; --env:#e8899f; --env2:#d96e88;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){ --bg1:#2a0f1e; --bg2:#431a30; --ink:#3d1327; --soft:#7a3f57; --paper:#fff4ec; }
+}
+:root[data-theme="dark"]{ --bg1:#2a0f1e; --bg2:#431a30; --ink:#3d1327; --soft:#7a3f57; --paper:#fff4ec; }
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg1));
+  font-family:'Lora',Georgia,'Times New Roman',serif;color:var(--ink);overflow-x:hidden;
+  padding:24px 16px;
+}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.petal{position:absolute;top:-30px;width:14px;height:18px;background:var(--rose);border-radius:80% 0 80% 0;opacity:.85;
+  animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot))}}
+
+.hint{font-family:'Marck Script',cursive,serif;font-size:1.5rem;color:var(--soft);margin:0 0 18px;text-align:center;transition:opacity .4s}
+.opened .hint{opacity:0;height:0;margin:0;overflow:hidden}
+
+.stage{position:relative;width:min(92vw,380px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opened .stage{cursor:default}
+.envelope{position:relative;width:100%;aspect-ratio:3/2;background:var(--env);border-radius:10px;
+  box-shadow:0 18px 40px rgba(120,20,60,.28);transition:transform .6s .5s,opacity .6s .6s;z-index:1}
+.envelope::before{content:"";position:absolute;inset:0;border-radius:10px;
+  background:linear-gradient(to top right,transparent 49.5%,var(--env2) 50%) left/50% 100% no-repeat,
+             linear-gradient(to top left,transparent 49.5%,var(--env2) 50%) right/50% 100% no-repeat}
+.flap{position:absolute;left:0;right:0;top:0;height:55%;background:var(--env2);
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:3}
+.seal{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;
+  background:var(--gold);display:grid;place-items:center;font-size:26px;z-index:4;box-shadow:0 3px 8px rgba(0,0,0,.25);transition:opacity .3s}
+.opened .flap{transform:rotateX(180deg)}
+.opened .seal{opacity:0}
+.opened .envelope{transform:translateY(40px) scale(.9);opacity:0;pointer-events:none}
+
+.card{position:absolute;left:0;right:0;top:0;background:var(--paper);border-radius:14px;padding:30px 24px 28px;
+  text-align:center;box-shadow:0 20px 50px rgba(100,10,50,.3);border:2px solid var(--gold);
+  opacity:0;visibility:hidden;transform:translateY(30px) scale(.96);transition:opacity .7s .7s,transform .7s .7s,visibility 0s .7s;z-index:2}
+.opened .card{opacity:1;visibility:visible;transform:none;position:relative}
+.opened .stage{width:min(94vw,440px)}
+.flowers{font-size:2rem;letter-spacing:.2em;margin:0 0 4px}
+h1{font-family:'Marck Script',cursive,serif;font-weight:400;font-size:clamp(2.3rem,10vw,3.3rem);line-height:1.05;margin:0 0 6px;color:var(--rose)}
+.name{font-family:'Marck Script',cursive,serif;font-size:1.9rem;margin:0 0 16px}
+.card p{margin:0 0 14px;line-height:1.65;font-size:1.04rem}
+.wish{font-style:italic;color:var(--soft)}
+.sign{font-family:'Marck Script',cursive,serif;font-size:1.7rem;color:var(--rose);margin-top:18px!important}
+.divider{width:60px;height:2px;background:var(--gold);margin:14px auto;border-radius:2px}
+.tools{margin-top:18px;display:none;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;position:relative;z-index:6}
+.opened ~ .tools{display:flex}
+.tools input{font:inherit;padding:10px 14px;border-radius:999px;border:1px solid var(--soft);background:var(--paper);color:var(--ink);width:min(60vw,220px);text-align:center}
+.tools button{font:inherit;padding:10px 18px;border-radius:999px;border:0;background:var(--rose);color:#fff;cursor:pointer}
+.tools button:focus-visible,.tools input:focus-visible,.stage:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01s!important;transition-delay:0s!important}
+  .petal{animation-duration:.01s!important}
+}
+</style>
+</head>
+<body>
+<p class="hint" id="hint">Тебе пришла открытка. Нажми, чтобы открыть</p>
+
+<div class="stage" id="stage" role="button" tabindex="0" aria-label="Открыть открытку">
+  <div class="envelope"><div class="flap"></div><div class="seal">💌</div></div>
+  <div class="card">
+    <div class="flowers" aria-hidden="true">🌷🌸🌷</div>
+    <h1>С Днём матери!</h1>
+    <div class="name" id="name">Дорогая мамочка Махсуда</div>
+    <div class="divider"></div>
+    <p>Ты первая, кто меня полюбил, и самая верная, кто всегда рядом. Спасибо за заботу, терпение и мудрые советы, за то, что умеешь обнять так, что все тревоги отступают.</p>
+    <p class="wish">Пусть в твоём доме будет тепло, в сердце покой, а в каждом дне найдётся повод улыбнуться. Всё добро, которое ты дарила другим, пусть вернётся к тебе сторицей.</p>
+    <p>Здоровья тебе, счастья и больших и маленьких радостей. Ты у меня самая лучшая.</p>
+    <p class="sign">Люблю тебя безмерно ❤️</p>
+  </div>
+</div>
+
+<div class="tools" id="tools">
+  <input id="nameIn" type="text" placeholder="Махсуда" maxlength="30" aria-label="Имя мамы">
+  <button id="again" type="button">Ещё лепестков 🌸</button>
+</div>
+
+<div id="petals" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage'), tools=document.getElementById('tools'), box=document.getElementById('petals');
+  var colors=['#c8325f','#e8899f','#f4a6b7','#f7c873','#fff'];
+  function petals(n){
+    for(var i=0;i<n;i++){
+      var p=document.createElement('span'); p.className='petal';
+      p.style.left=Math.random()*100+'vw';
+      p.style.background=colors[Math.floor(Math.random()*colors.length)];
+      p.style.setProperty('--dx',(Math.random()*160-80)+'px');
+      p.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+      p.style.animationDuration=(4+Math.random()*4)+'s';
+      p.style.animationDelay=(Math.random()*1.5)+'s';
+      p.style.transform='scale('+(0.7+Math.random()*0.8)+')';
+      box.appendChild(p);
+      (function(el){setTimeout(function(){el.remove()},10000)})(p);
+    }
+  }
+  function open(){
+    if(document.body.classList.contains('opened')) return;
+    document.body.classList.add('opened');
+    stage.removeAttribute('role'); stage.removeAttribute('tabindex'); stage.removeAttribute('aria-label');
+    tools.style.display='flex';
+    setTimeout(function(){petals(40)},700);
+  }
+  stage.addEventListener('click',open);
+  stage.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();open();} });
+  document.getElementById('again').addEventListener('click',function(){petals(50)});
+  document.getElementById('nameIn').addEventListener('input',function(e){
+    document.getElementById('name').textContent=e.target.value.trim()||'Дорогая мамочка Махсуда';
+  });
+})();
+</script>
+</body>
+</html>
